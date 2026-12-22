@@ -297,7 +297,7 @@ html[data-ola="7"] .ola-tx{height:calc(var(--u) * 100)}
 .q .n{min-width:72px}
 .qs{gap:62px!important}
 .q{padding-top:22px!important}
-.q .qt small{justify-self:start;position:relative;margin:-54px 0 12px;padding:9px 30px 9px 26px;font-family:var(--f-head);font-weight:800;font-size:clamp(18px,1.8vw,24px);letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(7,10,36,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:2px solid var(--sun);border-radius:6px;line-height:1.15;text-shadow:0 1px 0 rgba(0,0,0,.4);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.q .qt small{justify-self:start;position:relative;margin:-54px 0 12px;padding:12px 30px 7px 26px;font-family:var(--f-head);font-weight:800;font-size:clamp(18px,1.8vw,24px);letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(7,10,36,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:2px solid var(--sun);border-radius:6px;line-height:1.15;text-shadow:0 1px 0 rgba(0,0,0,.4);box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .q .qt small::before{content:"";position:absolute;inset:0;transform:translate(-9px,9px);border:2.5px solid #DA0F48;border-radius:6px;pointer-events:none;z-index:-1}
 .q p{margin:0;font-family:var(--f-head);font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.25;min-width:0}
 .me{border:1px solid var(--line);background:transparent;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transition:.15s}
@@ -513,6 +513,8 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
 .vs1 .ck svg{width:20px;height:20px}
 .vs1 .yes{font-family:var(--f-head);font-weight:800;font-size:var(--t2);line-height:1.2;color:#fff}
 .vs1 .yes b{color:var(--sun)}
+
+@media (max-width:760px){.pain .qs{margin-top:40px}}
 </style>
 </head>
 <body>
@@ -1015,6 +1017,21 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
   });
   cats.parentNode.insertBefore(bar,cats);
   cats.classList.add('tabbed'); show(0);
+})();
+</script>
+
+<script>
+/* Animación antes/después: reiniciar desde "Así se ve… hoy" cada vez que la pantalla entra a la vista */
+(function(){
+  var box=document.querySelector('#foto .foto-anim'); if(!box||!('IntersectionObserver' in window)) return;
+  function restart(){
+    var list=box.getAnimations?box.getAnimations({subtree:true}):[];
+    list.forEach(function(a){ if(a.animationName && /^(fx|ba)/.test(a.animationName)){ a.currentTime=0; a.play(); } });
+  }
+  var seen=false;
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting && !seen){ seen=true; restart(); } else if(!e.isIntersecting){ seen=false; } });
+  },{threshold:0.35}).observe(box);
 })();
 </script>
 </body>
