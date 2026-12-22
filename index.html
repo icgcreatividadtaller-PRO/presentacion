@@ -453,6 +453,40 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
 @media (max-width:420px){.cl .go{display:none}}
 @media (max-width:520px){.top .btn{display:none}}
 
+
+/* ===== ESCALA TIPOGRÁFICA UNIFICADA: 5 tamaños (los títulos principales y números gráficos no se tocan) =====
+   T1 Destacado · T2 Subtítulo · T3 Texto · T4 Etiqueta · T5 Mini */
+:root{--t1:clamp(26px,2.3vw,32px);--t2:clamp(21px,1.75vw,24px);--t3:19px;--t4:16px;--t5:14px}
+@media (max-width:760px){:root{--t1:26px;--t2:21px;--t3:19px;--t4:17px;--t5:15px}}
+/* T1 Destacado */
+.card .k,.cat-h h3,.lbs aside h3,.cta .sub{font-size:var(--t1)!important;line-height:1.1}
+/* T2 Subtítulo / párrafo destacado */
+.card h3,.why h3,.stop h3,.vs-r .yes,.q .qt p,.q .qt small,.intro-sub,.mission,.urg p,.lead,.sol-tag,.ola-tx.frase{font-size:var(--t2)!important}
+/* T3 Texto */
+.card p,.why p,.stop p,.pain-note,.foto-note,.lbs aside p,.vs-r .no,.clients-mas,.cl .tx b,.eyebrow,.gcard .inf b,.head p:not(.lead),.btn-wa,.foto-tx .btn,.js-wa-foto{font-size:var(--t3)!important}
+/* T4 Etiqueta */
+.btn,.btn-next span,.q button.me,.cat-h .cnt,.gcard .inf span,.chip,.vs-h span,.for,.for span,.meta b,.qz-l,.ola-tx,.qz input,#qz-emp{font-size:var(--t4)!important}
+/* T5 Mini */
+.top .btn,.lbs .x,.scroll-hint,.cl .go,.foto-note small,.cl .tx span,.meta span{font-size:var(--t5)!important}
+.btn-wa,.foto-tx .btn.btn-sun,.js-wa-foto{font-size:var(--t3)!important}
+/* Galería en el celular: mosaico (1 grande + 2 medianas) en vez de deslizar de lado */
+@media (max-width:760px){
+  .crow{grid-template-columns:1fr 1fr!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;overflow:visible!important;scroll-snap-type:none!important;margin-right:0!important;padding-right:0!important;gap:10px!important}
+  .crow .gcard:first-child{grid-column:1/-1}
+  .crow .gcard:not(:first-child){aspect-ratio:1/1}
+  .crow .gcard:not(:first-child) .inf{left:10px;right:10px;bottom:10px}
+  .crow .gcard:not(:first-child) .inf span{display:none}
+  .crow .gcard:not(:first-child) .inf b{font-size:var(--t4)!important;line-height:1.2}
+  .crow .gcard:not(:first-child) .plus{width:28px;height:28px;font-size:17px;top:8px;right:8px}
+}
+@media (max-width:760px){
+  .ola-tx.frase{font-size:var(--t4)!important;letter-spacing:.02em;line-height:1.15}
+  .ola-tx:not(.frase){font-size:var(--t5)!important}
+  .card{grid-template-columns:1fr!important;gap:14px!important;padding:22px!important}
+  .card .k{letter-spacing:.02em!important;overflow-wrap:anywhere}
+  .btn{letter-spacing:.06em}
+  .btn-next span{display:none}
+}
 </style>
 </head>
 <body>
@@ -591,7 +625,7 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
     <div class="head"><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Soluciones gráficas para su empresa</div><h2 class="h2">Todo lo que su marca<br>necesita <em>para verse.</em></h2></div>
     <div class="svc">
       <article class="card"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h38v18H5zM15 26v16M33 26v16" stroke="#FDBD12" stroke-width="5"/><path d="M5 8h38v18H5zM15 26v16M33 26v16" stroke="#070A24" stroke-width="1.6"/><path d="M12 14h24" stroke="#DA0F48" stroke-width="3"/><path d="M12 20h14" stroke="#00A9C1" stroke-width="3"/></svg></div><div><span class="k">Letreros</span><h3>Que su negocio se vea desde lejos.</h3><p>Letras corpóreas 3D y letreros en acrílico, ACM, metal, vinil, sintra o lona, en el formato y acabado que su marca necesite.</p></div></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6h20v12M8 18h32v16H8zM14 28h20v14H14z" stroke="#FDBD12" stroke-width="5"/><path d="M14 18V6h20v12M8 18h32v16H8zM14 28h20v14H14z" stroke="#070A24" stroke-width="1.6"/><path d="M19 33h10" stroke="#DA0F48" stroke-width="2.6"/><path d="M19 37.5h6" stroke="#00A9C1" stroke-width="2.6"/></svg></div><div><span class="k">Impresión</span><h3>Su marca impecable, en papel y en gran formato.</h3><p>Carpetas corporativas, papelería, etiquetas y stickers, brochures, afiches, flyers, banderolas y vallas. Digital, offset y gran formato.</p></div></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6h20v12M8 18h32v16H8zM14 28h20v14H14z" stroke="#FDBD12" stroke-width="5"/><path d="M14 18V6h20v12M8 18h32v16H8zM14 28h20v14H14z" stroke="#070A24" stroke-width="1.6"/><path d="M19 33h10" stroke="#DA0F48" stroke-width="2.6"/><path d="M19 37.5h6" stroke="#00A9C1" stroke-width="2.6"/></svg></div><div><span class="k">Impresión</span><h3>Su marca impecable, en papel y en gran formato.</h3><p>Carpetas y papelería corporativa, etiquetas y stickers, brochures, afiches, flyers, banderolas y vallas. Digital, offset y gran formato.</p></div></article>
       <article class="card"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 33V13h24v20M28 20h8l7 7v6H28" stroke="#FDBD12" stroke-width="5"/><path d="M4 33V13h24v20M28 20h8l7 7v6H28" stroke="#070A24" stroke-width="1.6"/><circle cx="13" cy="36" r="4" stroke="#DA0F48" stroke-width="3"/><circle cx="36" cy="36" r="4" stroke="#00A9C1" stroke-width="3"/><path d="M9 21h13" stroke="#DA0F48" stroke-width="2.6"/></svg></div><div><span class="k">Rotulación</span><h3>Convierta su flotilla en publicidad rodante.</h3><p>Rotulación de vehículos, vitrinas y cristales, vinil one&nbsp;vision, vinil frosted y murales.</p></div></article>
       <article class="card"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5L44 41H4z" stroke="#FDBD12" stroke-width="5"/><path d="M24 5L44 41H4z" stroke="#070A24" stroke-width="1.6"/><path d="M24 18v10" stroke="#DA0F48" stroke-width="3.2"/><path d="M24 34v.5" stroke="#00A9C1" stroke-width="3.6"/></svg></div><div><span class="k">Señalización</span><h3>Que nadie se pierda ni corra riesgo en sus instalaciones.</h3><p>Señalización de seguridad, oficinas, instituciones educativas, empresas, proyectos residenciales e institucionales y naves industriales.</p></div></article>
       <article class="card wide"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h36v30H6z" stroke="#FDBD12" stroke-width="5"/><path d="M6 9h36v30H6z" stroke="#070A24" stroke-width="1.6"/><circle cx="11.5" cy="14.5" r="1.8" fill="#00A9C1" stroke="none"/><circle cx="36.5" cy="14.5" r="1.8" fill="#00A9C1" stroke="none"/><circle cx="11.5" cy="33.5" r="1.8" fill="#00A9C1" stroke="none"/><circle cx="36.5" cy="33.5" r="1.8" fill="#00A9C1" stroke="none"/><path d="M16 21h16" stroke="#DA0F48" stroke-width="3"/><path d="M19 27h10" stroke="#00A9C1" stroke-width="3"/></svg></div><div><span class="k">Placas acrílicas institucionales</span><h3>Su identidad institucional, a la vista de todos.</h3><p>Directorios, placas de misión, visión y valores, e identificación de salas de reuniones, oficinas y departamentos. En acrílico, con impresión a color, grabado o corte láser.</p></div></article>
