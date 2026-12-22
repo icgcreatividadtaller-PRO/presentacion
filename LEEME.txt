@@ -1,0 +1,84 @@
+PRESENTACIÓN ICG CREATIVIDAD · CÓMO USARLA
+==========================================
+
+QUÉ HAY EN ESTA CARPETA
+- index.html ......... la presentación (funciona en PC y en celular)
+- fotos/ ............. las fotos de los proyectos (3 por categoría)
+- logo/ .............. tu logotipo original (versiones para fondo oscuro y amarillo, e isotipo)
+
+Mantén siempre estos tres juntos, en la misma carpeta.
+
+
+1. CARGAR LAS FOTOS (lo único que necesitas hacer)
+--------------------------------------------------
+La galería tiene 5 categorías con 3 fotos cada una. Pon tus fotos en la carpeta "fotos"
+con EXACTAMENTE estos nombres:
+
+  LETREROS ....... letreros-1.jpg      letreros-2.jpg      letreros-3.jpg
+  IMPRESIÓN ...... impresion-1.jpg     impresion-2.jpg     impresion-3.jpg
+  ROTULACIÓN ..... rotulacion-1.jpg    rotulacion-2.jpg    rotulacion-3.jpg
+  SEÑALIZACIÓN ... senalizacion-1.jpg  senalizacion-2.jpg  senalizacion-3.jpg
+  PLACAS ......... placas-1.jpg        placas-2.jpg        placas-3.jpg
+
+(Sin acentos ni ñ en los nombres de archivo.)
+
+Ya están cargadas las 12 de las primeras cuatro categorías. Faltan las 3 de placas.
+
+Si falta una foto:
+  - En tu PC verás un recuadro "Foto pendiente" con el nombre que debe llevar.
+  - En internet esa tarjeta NO aparece, así que el cliente nunca ve un hueco.
+
+Recomendado para que cargue rápido en el celular:
+  - Formato JPG, en minúsculas: .jpg (no .JPG ni .jpeg)
+  - Exactamente 1600 x 1280 px (horizontal), con el trabajo centrado
+  - Deja el tercio de abajo sin nada importante: ahí va el título
+  - Menos de 500 KB por foto
+
+
+2. CAMBIAR EL TEXTO DE UNA FOTO
+-------------------------------
+Si cambias una foto por otra de un trabajo distinto, cambia también su texto.
+
+Abre index.html con el Bloc de notas (clic derecho > Abrir con > Bloc de notas).
+Busca (Ctrl + B) el nombre de la foto, por ejemplo "letreros-2". Aparece dos veces:
+  - TARJETA letreros-2: lo que se ve en la galería (el título).
+  - FICHA letreros-2: lo que se abre al tocar la foto (título, trabajo, técnica y descripción).
+Cambia solo el texto entre las etiquetas, sin borrar los signos < >.
+Guarda (Ctrl + G).
+
+
+3. ¿MÁS DE 3 FOTOS EN UNA CATEGORÍA?
+------------------------------------
+Se puede: copia la línea completa de la TARJETA y de la FICHA de la última foto de esa
+categoría, pégalas debajo y cambia el número (por ejemplo letreros-3 -> letreros-4)
+en todos los lugares de esas dos líneas. Las flechas se arman solas.
+En PC se recomiendan múltiplos de 3 para que las filas queden completas.
+
+
+4. ENLACE PERSONALIZADO PARA UN CLIENTE
+---------------------------------------
+Agrega ?para= y el nombre de la empresa al final del enlace:
+  https://TU-ENLACE/?para=Grupo Frío Integral
+La portada dirá "Preparado para Grupo Frío Integral" y los mensajes
+de WhatsApp y correo lo mencionarán.
+
+
+5. PONERLA EN LÍNEA (GITHUB PAGES, como tus otros sistemas)
+----------------------------------------------------------
+a) Crea un repositorio nuevo, por ejemplo "presentacion".
+b) Sube index.html y las carpetas "fotos" y "logo" tal cual.
+c) Settings > Pages > Branch: main > Save.
+d) En 1 o 2 minutos tendrás tu enlace para mandar por WhatsApp o correo.
+Para cambiar o agregar una foto después: súbela a la carpeta "fotos" del repositorio con su nombre.
+
+
+6. VERSIÓN DE LA OLA (Línea Gráfica v4)
+---------------------------------------
+En la primera línea de index.html dice:  <html lang="es" data-ola="2">
+Cambia el 2 por 7 para usar la versión 7 (bloque con contorno). Guarda y recarga.
+
+
+
+LOGOS DE CLIENTES
+- Van en la carpeta "clientes" (PNG en blanco con fondo transparente).
+- Para agregar uno nuevo, envíaselo a Claude y él lo convierte a un solo color y lo coloca.
