@@ -487,6 +487,21 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
   .btn{letter-spacing:.06em}
   .btn-next span{display:none}
 }
+
+/* Trabajos con pestañas: una categoría a la vez */
+.ctabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.ctab{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:rgba(14,20,66,.6);color:var(--fg);border-radius:999px;padding:10px 18px;font-family:var(--f-head);font-size:var(--t4);font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.ctab svg{width:18px;height:18px}
+.ctab[aria-selected="true"]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.cats.tabbed{display:block}
+.cats.tabbed .cat{display:none}
+.cats.tabbed .cat.act{display:block;animation:catIn .45s ease both}
+.cats.tabbed .cat-h{display:none}
+@keyframes catIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.ctabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--gr));padding-right:var(--gr)}.ctabs::-webkit-scrollbar{display:none}.ctab{padding:9px 14px}}
+.sol-fin{margin-top:6px!important}
+.sol-fin b{color:var(--sun)}
+@media (max-width:760px){.pain .wrap{display:flex;flex-direction:column;gap:26px}.pain .head{order:0}.pain .pain-note{order:1}.pain .qs{order:2}.pain .sol-fin{order:3}}
 </style>
 </head>
 <body>
@@ -542,7 +557,7 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
 
 <nav class="dots" aria-label="Secciones">
   <a href="#hola"><span>Portada</span></a>
-  <a href="#inicio"><span>Inicio</span></a><a href="#dolor"><span>¿Le pasa?</span></a><a href="#solucion"><span>La solución</span></a><a href="#servicios"><span>Servicios</span></a><a href="#proceso"><span>Proceso</span></a><a href="#porque"><span>Por qué ICG</span></a><a href="#trabajos"><span>Trabajos</span></a><a href="#clientes"><span>Clientes</span></a><a href="#ahora"><span>Ahora</span></a><a href="#foto"><span>Su propuesta</span></a><a href="#contacto"><span>Contacto</span></a>
+  <a href="#inicio"><span>Inicio</span></a><a href="#dolor"><span>¿Le pasa?</span></a><a href="#servicios"><span>Servicios</span></a><a href="#proceso"><span>Proceso</span></a><a href="#trabajos"><span>Trabajos</span></a><a href="#clientes"><span>Clientes</span></a><a href="#foto"><span>Su propuesta</span></a><a href="#contacto"><span>Contacto</span></a>
 </nav>
 <main class="deck" id="deck"><div class="track" id="track">
 <!-- ============ 01 PORTADA ============ -->
@@ -583,7 +598,7 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
   <div class="trama tr"></div>
   <div class="glow" style="width:520px;height:520px;left:-200px;bottom:-200px;opacity:.4"></div>
   <div class="wrap">
-    <div class="head"><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>¿Le suena familiar?</div><h2 class="h2">¿Varios proveedores<br><em>para sus soluciones gráficas?</em></h2><p class="lead">Letreros, impresión comercial, rotulación y señalización suelen resolverse con talleres distintos, cada uno con su precio, su calidad y su fecha.</p></div>
+    <div class="head"><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>¿Le suena familiar?</div><h2 class="h2">¿Varios proveedores<br><em>para sus soluciones gráficas?</em></h2></div>
     <div class="qs">
       <div class="q" data-pain="El letrero no llegó a tiempo para la inauguración"><span class="n ol">01</span><div class="qt"><small>Letreros</small><p>¿El letrero no llegó a tiempo para la inauguración?</p></div><button class="me" type="button" aria-pressed="false">Me identifico</button></div>
       <div class="q" data-pain="Los impresos salen con colores distintos cada vez"><span class="n ol">02</span><div class="qt"><small>Impresión comercial</small><p>¿Sus carpetas, calendarios y banderolas salen con colores distintos cada vez?</p></div><button class="me" type="button" aria-pressed="false">Me identifico</button></div>
@@ -591,35 +606,18 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
       <div class="q" data-pain="Los visitantes se pierden buscando un área"><span class="n ol">04</span><div class="qt"><small>Señalización</small><p>¿Sus visitantes se pierden buscando una oficina o un área?</p></div><button class="me" type="button" aria-pressed="false">Me identifico</button></div>
     </div>
     <p class="pain-note">Toque lo que le ha pasado. Lo tendremos en cuenta cuando nos escriba.</p>
+    <p class="sol-tag sol-fin">La solución: <b>un contacto, una calidad, una fecha.</b></p>
   </div>
-  <div class="nextbar"><a class="btn btn-back" href="#inicio" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#solucion">Siguiente<span>La solución</span>→</a></div>
+  <div class="nextbar"><a class="btn btn-back" href="#inicio" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#servicios">Siguiente<span>Servicios</span>→</a></div>
   <div class="ola"><svg class="o2" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2"/></svg><svg class="o7" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7"/></svg><svg class="o7 o7l" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7l"/></svg><span class="o7 o7-l"></span><div class="ola-tx frase"><span>Si le pasó, <b>tiene solución</b></span></div></div>
 </section></div>
 
-<!-- ============ 03 SOLUCIÓN ============ -->
-<div class="slide"><section class="screen" id="solucion">
-  <img class="iso-top" src="icg-isotipo.png" alt="" aria-hidden="true">
-  <div class="trama tr"></div>
-  <div class="grid-bg"></div>
-  <div class="wrap" style="display:grid;gap:36px">
-    <div class="head"><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>La solución</div><h2 class="h2">Un solo lugar.<br><em>Un solo proveedor responsable.</em></h2></div>
-    <div class="vs">
-      <div class="vs-h"><span>Con varios proveedores</span><span></span><span class="icg"><img src="icg-isotipo.png" alt="">Con ICG Creatividad</span></div>
-      <div class="vs-r"><span class="no">Un taller distinto para cada área</span><span class="ar">→</span><span class="yes"><b>Un solo</b> proveedor</span></div>
-      <div class="vs-r"><span class="no">Buscar y explicar todo de nuevo cada vez</span><span class="ar">→</span><span class="yes"><b>1</b> contacto que ya conoce su marca</span></div>
-      <div class="vs-r"><span class="no">Colores que no coinciden</span><span class="ar">→</span><span class="yes">La <b>misma imagen</b> en cada pieza</span></div>
-      <div class="vs-r"><span class="no">Fechas que nadie garantiza</span><span class="ar">→</span><span class="yes"><b>Un solo responsable</b> de calidad y tiempo</span></div>
-    </div>
-    <p class="sol-tag"><b>ICG Creatividad</b> lo resuelve todo en un solo lugar, con un solo responsable de la calidad y los tiempos, de la idea a la instalación.</p>
-  </div>
-  <div class="nextbar"><a class="btn btn-back" href="#dolor" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#servicios">Siguiente<span>Servicios</span>→</a></div>
-  <div class="ola"><svg class="o2" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2"/></svg><svg class="o7" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7"/></svg><svg class="o7 o7l" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7l"/></svg><span class="o7 o7-l"></span><div class="ola-tx frase"><span>Un contacto. Una calidad. <b>Una fecha.</b></span></div></div>
-</section></div>
 
-<!-- ============ 04 SERVICIOS ============ -->
+
+<!-- ============ 03 SERVICIOS ============ -->
 <div class="slide"><section class="screen" id="servicios">
   <div class="grid-bg"></div>
-  <svg class="tri-top tr" aria-hidden="true"><use href="#olatri"/></svg>
+  <img class="iso-top" src="icg-isotipo.png" alt="" aria-hidden="true">
   <div class="trama tr"></div>
   <div class="wrap" style="display:grid;gap:36px">
     <div class="head"><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Soluciones gráficas para su empresa</div><h2 class="h2">Todo lo que su marca<br>necesita <em>para verse.</em></h2></div>
@@ -631,13 +629,13 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
       <article class="card wide"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h36v30H6z" stroke="#FDBD12" stroke-width="5"/><path d="M6 9h36v30H6z" stroke="#070A24" stroke-width="1.6"/><circle cx="11.5" cy="14.5" r="1.8" fill="#00A9C1" stroke="none"/><circle cx="36.5" cy="14.5" r="1.8" fill="#00A9C1" stroke="none"/><circle cx="11.5" cy="33.5" r="1.8" fill="#00A9C1" stroke="none"/><circle cx="36.5" cy="33.5" r="1.8" fill="#00A9C1" stroke="none"/><path d="M16 21h16" stroke="#DA0F48" stroke-width="3"/><path d="M19 27h10" stroke="#00A9C1" stroke-width="3"/></svg></div><div><span class="k">Placas acrílicas institucionales</span><h3>Su identidad institucional, a la vista de todos.</h3><p>Directorios, placas de misión, visión y valores, e identificación de salas de reuniones, oficinas y departamentos. En acrílico, con impresión a color, grabado o corte láser.</p></div></article>
     </div>
   </div>
-  <div class="nextbar"><a class="btn btn-back" href="#solucion" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#proceso">Siguiente<span>Cómo trabajamos</span>→</a></div>
+  <div class="nextbar"><a class="btn btn-back" href="#dolor" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#proceso">Siguiente<span>Cómo trabajamos</span>→</a></div>
   <div class="ola"><svg class="o2" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2"/></svg><svg class="o7" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7"/></svg><svg class="o7 o7l" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7l"/></svg><span class="o7 o7-l"></span><div class="ola-tx frase"><span>Su marca <b>en cada espacio</b></span></div></div>
 </section></div>
 
-<!-- ============ 05 PROCESO ============ -->
+<!-- ============ 04 PROCESO ============ -->
 <div class="slide"><section class="screen" id="proceso">
-  <img class="iso-top" src="icg-isotipo.png" alt="" aria-hidden="true">
+  <svg class="tri-top tr" aria-hidden="true"><use href="#olatri"/></svg>
   <div class="trama tr"></div>
   <div class="grid-bg"></div>
   <div class="wrap" style="display:grid;gap:48px">
@@ -650,29 +648,13 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
       <div class="stop"><div class="ic"><span class="num ol">5</span><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h36v14H6zM16 24v18M32 24v18" stroke="#FDBD12" stroke-width="5"/><path d="M6 10h36v14H6zM16 24v18M32 24v18" stroke="#070A24" stroke-width="1.6"/><path d="M14 17h20" stroke="#DA0F48" stroke-width="3"/><path d="M10 44h28" stroke="#00A9C1" stroke-width="3"/></svg></div><h3>Instalación</h3><p>Lo instalamos y se lo entregamos listo.</p></div>
     </div>
   </div>
-  <div class="nextbar"><a class="btn btn-back" href="#servicios" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#porque">Siguiente<span>Por qué ICG</span>→</a></div>
+  <div class="nextbar"><a class="btn btn-back" href="#servicios" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#trabajos">Siguiente<span>Trabajos realizados</span>→</a></div>
   <div class="ola"><svg class="o2" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2"/></svg><svg class="o7" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7"/></svg><svg class="o7 o7l" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7l"/></svg><span class="o7 o7-l"></span><div class="ola-tx frase"><span>Usted aprueba. <b>Nosotros lo hacemos realidad.</b></span></div></div>
 </section></div>
 
-<!-- ============ 06 POR QUÉ ============ -->
-<div class="slide"><section class="screen" id="porque">
-  <div class="grid-bg"></div>
-  <svg class="tri-top tr" aria-hidden="true"><use href="#olatri"/></svg>
-  <div class="trama tr"></div>
-  <div class="wrap" style="display:grid;gap:40px">
-    <div class="head"><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>¿Por qué elegirnos?</div><h2 class="h2">¿Por qué ICG<br>como <em>su proveedor?</em></h2></div>
-    <div class="why">
-      <div><span class="k ol">01</span><h3>Un solo interlocutor</h3><p>Usted no coordina con varios talleres. ICG Creatividad se encarga de todo el proceso y responde por la calidad y los tiempos de entrega.</p></div>
-      <div><span class="k ol">02</span><h3>Experiencia probada</h3><p>Más de 25 años de experiencia, con empresas e instituciones que vuelven a confiar en nosotros proyecto tras proyecto.</p></div>
-      <div><span class="k ol">03</span><h3>Valor real</h3><p>Innovamos y mejoramos constantemente para ofrecer un resultado excepcional y una relación de largo plazo.</p></div>
-    </div>
-    <p class="mission">No entregamos solo un trabajo: lo acompañamos con una guía paso a paso, desde la idea hasta la instalación.</p>
-  </div>
-  <div class="nextbar"><a class="btn btn-back" href="#proceso" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#trabajos">Siguiente<span>Trabajos realizados</span>→</a></div>
-  <div class="ola"><svg class="o2" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2"/></svg><svg class="o7" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7"/></svg><svg class="o7 o7l" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7l"/></svg><span class="o7 o7-l"></span><div class="ola-tx frase"><span>Más de 25 años <b>haciendo que las marcas se vean</b></span></div></div>
-</section></div>
 
-<!-- ============ 07 TRABAJOS ============
+
+<!-- ============ 05 TRABAJOS ============
      FOTOS: van en la carpeta "fotos" con estos nombres (1600 x 1280 px):
        letreros-1.jpg  letreros-2.jpg  letreros-3.jpg
        impresion-1.jpg impresion-2.jpg impresion-3.jpg
@@ -731,12 +713,12 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
       </div>
     </div>
   </div>
-  <div class="nextbar"><a class="btn btn-back" href="#porque" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#clientes">Siguiente<span>Clientes</span>→</a></div>
+  <div class="nextbar"><a class="btn btn-back" href="#proceso" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#clientes">Siguiente<span>Clientes</span>→</a></div>
   <div class="ola"><svg class="o2" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2"/></svg><svg class="o7" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7"/></svg><svg class="o7 o7l" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7l"/></svg><span class="o7 o7-l"></span><div class="ola-tx frase"><span>Hecho, instalado y <b>entregado</b></span></div></div>
 </section></div>
 
 
-<!-- ============ 08 CLIENTES ============ -->
+<!-- ============ 06 CLIENTES ============ -->
 <div class="slide"><section class="screen" id="clientes">
   <svg class="tri-top tr" aria-hidden="true"><use href="#olatri"/></svg>
   <div class="grid-bg"></div>
@@ -778,35 +760,22 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
     <p class="clients-mas">Y muchos otros más…</p>
     </div>
   </div>
-  <div class="nextbar"><a class="btn btn-back" href="#trabajos" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#ahora">Siguiente<span>La imagen no se pospone</span>→</a></div>
+  <div class="nextbar"><a class="btn btn-back" href="#trabajos" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#foto">Siguiente<span>Su cotización</span>→</a></div>
   <div class="ola"><svg class="o2" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2"/></svg><svg class="o7" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7"/></svg><svg class="o7 o7l" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7l"/></svg><span class="o7 o7-l"></span><div class="ola-tx frase"><span>Empresas que <b>confían en nuestra calidad</b></span></div></div>
 </section></div>
 
-<!-- ============ 09 URGENCIA ============ -->
-<div class="slide"><section class="screen urg" id="ahora">
-  <div class="grid-bg"></div>
-  <img class="iso-top" src="icg-isotipo.png" alt="" aria-hidden="true">
-  <div class="trama tr"></div>
-  <div class="glow" style="width:600px;height:600px;right:-220px;bottom:-240px;opacity:.5"></div>
-  <div class="wrap">
-    <h2 class="big">La imagen<br><em>no se pospone.</em></h2>
-    <p>Su marca habla por usted en este preciso momento: en cada vehículo, cada pared, cada puerta y en cada pieza publicitaria. Sus clientes deciden en segundos si es de calidad o improvisada.</p>
-    <p><b>Y mientras usted lee esto, su competencia ya está tomando la delantera.</b></p>
-  </div>
-  <div class="nextbar"><a class="btn btn-back" href="#clientes" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#foto">Siguiente<span>Su propuesta</span>→</a></div>
-  <div class="ola"><svg class="o2" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2"/></svg><svg class="o7" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7"/></svg><svg class="o7 o7l" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7l"/></svg><span class="o7 o7-l"></span><div class="ola-tx frase"><span>Su imagen <b>trabaja por usted las 24 horas</b></span></div></div>
-</section></div>
 
-<!-- ============ 10 CONTACTO ============ -->
+
+<!-- ============ 08 CONTACTO ============ -->
 <div class="slide"><section class="screen foto" id="foto">
   <div class="grid-bg"></div>
-  <svg class="tri-top tr" aria-hidden="true"><use href="#olatri"/></svg>
+  <img class="iso-top" src="icg-isotipo.png" alt="" aria-hidden="true">
   <div class="trama tr"></div>
   <div class="wrap">
     <div class="foto-tx">
       <div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Cotización con una foto</div>
-      <h2 class="h2">¿Quiere que su marca <em>destaque sobre la competencia?</em></h2>
-      <p class="lead">Envíenos una foto de su fachada, local o vehículo con las medidas aproximadas. Le respondemos con una cotización en 24 a 48 horas<sup>*</sup>.</p>
+      <h2 class="h2">La imagen <em>no se pospone.</em></h2>
+      <p class="lead">Sus clientes deciden en segundos si su marca es de calidad o improvisada. Envíenos una foto de su fachada, local o vehículo con las medidas aproximadas. Le respondemos con una cotización en 24 a 48 horas<sup>*</sup>.</p>
       <div class="qz">
         <div class="qz-g" data-k="need"><span class="qz-l">¿Qué necesita?</span><div class="chips"><button type="button" class="chip" aria-pressed="false">Letrero</button><button type="button" class="chip" aria-pressed="false">Impresión</button><button type="button" class="chip" aria-pressed="false">Rotulación</button><button type="button" class="chip" aria-pressed="false">Señalización</button><button type="button" class="chip" aria-pressed="false">Placas</button></div></div>
         <div class="qz-g" data-k="when"><span class="qz-l">¿Para cuándo?</span><div class="chips"><button type="button" class="chip" aria-pressed="false">Este mes</button><button type="button" class="chip" aria-pressed="false">En 1 a 3 meses</button><button type="button" class="chip" aria-pressed="false">Solo estoy investigando</button></div></div>
@@ -832,7 +801,7 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
       </div>
     </div>
   </div>
-  <div class="nextbar"><a class="btn btn-back" href="#ahora" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#contacto">Siguiente<span>Hablemos</span>→</a></div>
+  <div class="nextbar"><a class="btn btn-back" href="#clientes" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#contacto">Siguiente<span>Hablemos</span>→</a></div>
   <div class="ola"><svg class="o2" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2"/></svg><svg class="o7" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7"/></svg><svg class="o7 o7l" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7l"/></svg><span class="o7 o7-l"></span><div class="ola-tx frase"><span>Una foto <b>basta para empezar</b></span></div></div>
 </section></div>
 
@@ -993,6 +962,28 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
  window.addEventListener('resize',function(){measure();tick();});
  window.addEventListener('load',function(){measure();tick();});
  document.querySelectorAll('img').forEach(function(im){if(!im.complete)im.addEventListener('load',function(){measure();tick();});});
+})();
+</script>
+
+<script>
+/* Pestañas de Trabajos realizados */
+(function(){
+  var cats=document.querySelector('#trabajos .cats'); if(!cats) return;
+  var list=[].slice.call(cats.querySelectorAll('.cat')); if(!list.length) return;
+  var bar=document.createElement('div'); bar.className='ctabs'; bar.setAttribute('role','tablist');
+  function show(k){
+    list.forEach(function(c,j){var on=j===k;c.classList.toggle('act',on);if(on)c.classList.add('in');});
+    [].forEach.call(bar.children,function(b,j){b.setAttribute('aria-selected',j===k?'true':'false');});
+  }
+  list.forEach(function(c,k){
+    var h=c.querySelector('.cat-h h3'), ic=c.querySelector('.cat-h .ci');
+    var b=document.createElement('button'); b.type='button'; b.className='ctab'; b.setAttribute('role','tab');
+    b.innerHTML=(ic?ic.innerHTML:'')+'<span>'+(h?h.textContent:'')+'</span>';
+    b.addEventListener('click',function(){show(k);});
+    bar.appendChild(b);
+  });
+  cats.parentNode.insertBefore(bar,cats);
+  cats.classList.add('tabbed'); show(0);
 })();
 </script>
 </body>
