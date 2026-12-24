@@ -521,6 +521,51 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
 .vs1 .yes b{color:var(--sun)}
 
 @media (max-width:760px){.pain .qs{margin-top:40px}}
+
+/* Celular: sin pestañas, las 5 categorías con 3 miniaturas cada una */
+@media (max-width:760px){
+  .ctabs{display:none!important}
+  .cats.tabbed{display:grid!important;gap:26px}
+  .cats.tabbed .cat{display:block!important;animation:none!important}
+  .cats.tabbed .cat-h{display:flex!important;margin-bottom:10px}
+  .cat-h .ci{width:32px;height:32px}
+  .cat-h .cnt{white-space:nowrap}
+  .crow{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+  .crow .gcard,.crow .gcard:first-child,.crow .gcard:not(:first-child){grid-column:auto!important;aspect-ratio:1/1!important;border-radius:8px}
+  .crow .gcard .inf{display:none!important}
+  .crow .gcard .plus,.crow .gcard:not(:first-child) .plus{width:24px!important;height:24px!important;font-size:15px!important;top:6px!important;right:6px!important}
+  .crow .gcard::after{display:none}
+}
+
+/* Recomendar / compartir */
+.refer{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);max-width:560px}
+.refer-q{margin:0 0 12px;font-size:var(--t3);font-weight:600;color:var(--fg);line-height:1.35}
+.btn-ref{background:transparent;color:var(--sun);border:1.5px solid var(--sun);gap:10px}
+.btn-ref svg{width:20px;height:20px}
+.btn-ref:hover{background:var(--sun);color:var(--ink)}
+.refer-inc{margin:12px 0 0;font-size:var(--t4);color:var(--muted);line-height:1.4}
+.refer-inc b{color:var(--sun);font-weight:700}
+
+/* Sectores (página 25+) */
+.sectores{display:grid;gap:16px}
+.sec-h{margin:0;font-family:var(--f-head);font-size:var(--t1);font-weight:500;text-transform:uppercase;line-height:1.1}
+.sec-h em{font-style:normal;font-weight:900;color:var(--sun)}
+.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sec{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(14,20,66,.55)}
+.sec-i{flex:none;width:40px;height:40px;border-radius:10px;background:rgba(253,189,18,.14);color:var(--sun);display:grid;place-items:center}
+.sec-i svg{width:22px;height:22px}
+.sec b{display:block;font-family:var(--f-head);font-size:var(--t4);font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1.2;margin-bottom:4px}
+.sec span:not(.sec-i){display:block;font-size:var(--t4);color:var(--muted);line-height:1.35}
+.sec-tag{display:none;position:absolute;top:-11px;right:14px;background:var(--sun);color:var(--ink);font:800 12px var(--f-head);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;font-style:normal}
+.sec.act{order:-1;border-color:var(--sun);background:rgba(253,189,18,.10);box-shadow:0 0 0 1px var(--sun),0 14px 40px -14px rgba(253,189,18,.55)}
+.sec.act .sec-i{background:var(--sun);color:var(--ink)}
+.sec.act span:not(.sec-i){color:var(--fg)}
+.sec.act .sec-tag{display:block}
+@media (max-width:980px){.sec-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.sec-grid{grid-template-columns:1fr}.sec{padding:14px}}
+
+.ola-foot{position:absolute;z-index:2;left:0;right:0;bottom:calc(var(--u) * 4 + 4px);margin:0;text-align:center;font-family:var(--f-body);font-size:var(--t5);font-weight:600;letter-spacing:.04em;color:rgba(10,15,60,.78)}
+@media (max-width:700px){.ola-foot{text-align:left;padding-left:var(--gl);bottom:8px;font-size:12px;line-height:1.3}.ola-foot .sep{display:none}.ola-foot .r2{display:block}}
 </style>
 </head>
 <body>
@@ -661,7 +706,7 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
   <div class="wrap" style="display:grid;gap:36px">
     <div class="head"><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Soluciones gráficas para su empresa</div><h2 class="h2">Todo lo que su marca<br>necesita <em>para verse.</em></h2></div>
     <div class="svc">
-      <article class="card"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h38v18H5zM15 26v16M33 26v16" stroke="#FDBD12" stroke-width="5"/><path d="M5 8h38v18H5zM15 26v16M33 26v16" stroke="#070A24" stroke-width="1.6"/><path d="M12 14h24" stroke="#DA0F48" stroke-width="3"/><path d="M12 20h14" stroke="#00A9C1" stroke-width="3"/></svg></div><div><span class="k">Letreros</span><h3>Que su negocio se vea desde lejos.</h3><p>Letras corpóreas 3D y letreros en acrílico, ACM, metal, vinil, sintra o lona, en el formato y acabado que su marca necesite.</p></div></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h38v18H5zM15 26v16M33 26v16" stroke="#FDBD12" stroke-width="5"/><path d="M5 8h38v18H5zM15 26v16M33 26v16" stroke="#070A24" stroke-width="1.6"/><path d="M12 14h24" stroke="#DA0F48" stroke-width="3"/><path d="M12 20h14" stroke="#00A9C1" stroke-width="3"/></svg></div><div><span class="k">Letreros</span><h3>Que su negocio se vea desde lejos.</h3><p>Letras corpóreas 3D, letreros en acrílico, en ACM, en PVC y vinil, en el formato y acabado que su marca necesite.</p></div></article>
       <article class="card"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6h20v12M8 18h32v16H8zM14 28h20v14H14z" stroke="#FDBD12" stroke-width="5"/><path d="M14 18V6h20v12M8 18h32v16H8zM14 28h20v14H14z" stroke="#070A24" stroke-width="1.6"/><path d="M19 33h10" stroke="#DA0F48" stroke-width="2.6"/><path d="M19 37.5h6" stroke="#00A9C1" stroke-width="2.6"/></svg></div><div><span class="k">Impresión</span><h3>Su marca impecable, en papel y en gran formato.</h3><p>Carpetas y papelería corporativa, etiquetas y stickers, brochures, afiches, flyers, banderolas y vallas. Digital, offset y gran formato.</p></div></article>
       <article class="card"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 33V13h24v20M28 20h8l7 7v6H28" stroke="#FDBD12" stroke-width="5"/><path d="M4 33V13h24v20M28 20h8l7 7v6H28" stroke="#070A24" stroke-width="1.6"/><circle cx="13" cy="36" r="4" stroke="#DA0F48" stroke-width="3"/><circle cx="36" cy="36" r="4" stroke="#00A9C1" stroke-width="3"/><path d="M9 21h13" stroke="#DA0F48" stroke-width="2.6"/></svg></div><div><span class="k">Rotulación</span><h3>Convierta su flotilla en publicidad rodante.</h3><p>Rotulación de vehículos, vitrinas y cristales, vinil one&nbsp;vision, vinil frosted y murales.</p></div></article>
       <article class="card"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5L44 41H4z" stroke="#FDBD12" stroke-width="5"/><path d="M24 5L44 41H4z" stroke="#070A24" stroke-width="1.6"/><path d="M24 18v10" stroke="#DA0F48" stroke-width="3.2"/><path d="M24 34v.5" stroke="#00A9C1" stroke-width="3.6"/></svg></div><div><span class="k">Señalización</span><h3>Que nadie se pierda ni corra riesgo en sus instalaciones.</h3><p>Señalización de seguridad, oficinas, instituciones educativas, empresas, proyectos residenciales e institucionales y naves industriales.</p></div></article>
@@ -678,7 +723,7 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
   <div class="trama tr"></div>
   <div class="grid-bg"></div>
   <div class="wrap" style="display:grid;gap:48px">
-    <div class="head"><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Cómo trabajamos</div><h2 class="h2">De la idea<br>a la <em>instalación.</em></h2><p class="lead">Usted no coordina con varios talleres. Nosotros llevamos cada paso.</p></div>
+    <div class="head"><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Cómo trabajamos</div><h2 class="h2">De la idea<br>a la <em>instalación.</em></h2></div>
     <div class="route">
       <div class="stop"><div class="ic"><span class="num ol">1</span><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6a12 12 0 0 0-7 21.7V31h14v-3.3A12 12 0 0 0 24 6z" stroke="#FDBD12" stroke-width="5"/><path d="M24 6a12 12 0 0 0-7 21.7V31h14v-3.3A12 12 0 0 0 24 6z" stroke="#070A24" stroke-width="1.6"/><path d="M18 35.5h12" stroke="#FDBD12" stroke-width="3"/><path d="M19 39.5h10" stroke="#DA0F48" stroke-width="3"/><path d="M21 43.5h6" stroke="#00A9C1" stroke-width="3"/></svg></div><h3>Concepto</h3><p>Escuchamos qué necesita, dónde va y para cuándo.</p></div>
       <div class="stop"><div class="ic"><span class="num ol">2</span><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38l4-12L32 8l8 8-18 18z" stroke="#FDBD12" stroke-width="5"/><path d="M10 38l4-12L32 8l8 8-18 18z" stroke="#070A24" stroke-width="1.6"/><path d="M8 44h18" stroke="#DA0F48" stroke-width="3"/><path d="M30 44h8" stroke="#00A9C1" stroke-width="3"/></svg></div><h3>Boceto</h3><p>Le mostramos la idea, usted revisa y aprueba antes de pasar a producción.</p></div>
@@ -713,7 +758,7 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
       <div class="cat" data-cat="letreros">
         <div class="cat-h"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="10" rx="1"/><path d="M8 14v6M16 14v6M7 9h10"/></svg></span><h3>Letreros</h3><span class="cnt"></span></div>
         <div class="crow">
-          <!-- TARJETA letreros-1 --><a class="gcard" href="#letreros-1"><div class="pendbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="10" rx="1"/><path d="M8 14v6M16 14v6M7 9h10"/></svg><b>Foto pendiente</b><small>fotos/letreros-1.jpg</small></div><img src="letreros-1.jpg" alt="Backpanel para eventos" decoding="async"><span class="plus">+</span><div class="inf"><span>Letreros</span><b>Backpanel para eventos</b></div></a>
+          <!-- TARJETA letreros-1 --><a class="gcard" href="#letreros-1"><div class="pendbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="10" rx="1"/><path d="M8 14v6M16 14v6M7 9h10"/></svg><b>Foto pendiente</b><small>fotos/letreros-1.jpg</small></div><img src="letreros-1.jpg" alt="Fondo / Backpanel para eventos y prensa" decoding="async"><span class="plus">+</span><div class="inf"><span>Letreros</span><b>Fondo / Backpanel para eventos y prensa</b></div></a>
           <!-- TARJETA letreros-2 --><a class="gcard" href="#letreros-2"><div class="pendbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="10" rx="1"/><path d="M8 14v6M16 14v6M7 9h10"/></svg><b>Foto pendiente</b><small>fotos/letreros-2.jpg</small></div><img src="letreros-2.jpg" alt="Letras corpóreas en fachada" decoding="async"><span class="plus">+</span><div class="inf"><span>Letreros</span><b>Letras corpóreas en fachada</b></div></a>
           <!-- TARJETA letreros-3 --><a class="gcard" href="#letreros-3"><div class="pendbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="10" rx="1"/><path d="M8 14v6M16 14v6M7 9h10"/></svg><b>Foto pendiente</b><small>fotos/letreros-3.jpg</small></div><img src="letreros-3.jpg" alt="Logotipo en relieve para recepción" decoding="async"><span class="plus">+</span><div class="inf"><span>Letreros</span><b>Logotipo en relieve para recepción</b></div></a>
         </div>
@@ -764,6 +809,17 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
   <div class="trama tr"></div>
   <div class="wrap cli-wrap">
     <div class="head"><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Confían en nosotros</div><div class="big25 ol" aria-label="Más de 25 años">25+</div><h2 class="h2">Años de <em>experiencia.</em></h2><p class="lead">En nuestros más de 25 años, reconocidas empresas han confiado en nosotros para sus proyectos de letreros, impresión, rotulación y señalización.</p></div>
+    <div class="sectores">
+      <h3 class="sec-h">Soluciones para cada <em>tipo de empresa</em></h3>
+      <div class="sec-grid">
+        <div class="sec" data-sector="empresas"><span class="sec-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg></span><div><b>Empresas y corporaciones</b><span>Imagen corporativa, flotillas y placas institucionales</span></div><em class="sec-tag">Su sector</em></div>
+        <div class="sec" data-sector="educacion"><span class="sec-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span><div><b>Centros educativos</b><span>Señalización de aulas, directorios y material impreso</span></div><em class="sec-tag">Su sector</em></div>
+        <div class="sec" data-sector="construccion"><span class="sec-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/><path d="M9 10h6"/></svg></span><div><b>Constructoras e inmobiliarias</b><span>Letreros de obra, vallas y señalización de proyectos y áreas comunes</span></div><em class="sec-tag">Su sector</em></div>
+        <div class="sec" data-sector="salud"><span class="sec-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><div><b>Clínicas y centros de salud</b><span>Identificación de consultorios, directorios y señalización de áreas</span></div><em class="sec-tag">Su sector</em></div>
+        <div class="sec" data-sector="comercio"><span class="sec-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 1.9A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1.1A3 3 0 0 1 4 11z"/><path d="M5 14v7h14v-7"/></svg></span><div><b>Comercios y establecimientos</b><span>Fachadas, vitrinas y material promocional</span></div><em class="sec-tag">Su sector</em></div>
+        <div class="sec" data-sector="flotillas"><span class="sec-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h11v9H2z"/><path d="M13 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><div><b>Distribuidoras y flotillas</b><span>Rotulación de vehículos con la misma imagen en toda la flotilla</span></div><em class="sec-tag">Su sector</em></div>
+      </div>
+    </div>
     <div class="cli-der">
     <!-- LOGOS DE CLIENTES: van en la carpeta "clientes" (PNG blanco, fondo transparente).
          Para agregar uno: copia una línea <figure class="lg"> en LAS DOS listas (arriba y en la copia) y cambia el archivo y el nombre. -->
@@ -814,14 +870,14 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
     <div class="foto-tx">
       <div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Cotización con una foto</div>
       <h2 class="h2">La imagen <em>no se pospone.</em></h2>
-      <p class="lead">Sus clientes deciden en segundos si su marca es de calidad o improvisada. Envíenos una foto de su fachada, local o vehículo con las medidas aproximadas. Le respondemos con una cotización en 24 a 48 horas<sup>*</sup>.</p>
+      <p class="lead">Sus clientes deciden en segundos si su marca es de calidad o improvisada. Envíenos una foto de su fachada, local o vehículo con las medidas aproximadas. Reciba una orientación y cotización inicial en 24 a 48 horas laborables<sup>*</sup>, según las características del proyecto y la información recibida.</p>
       <div class="qz">
         <div class="qz-g" data-k="need"><span class="qz-l">¿Qué necesita?</span><div class="chips"><button type="button" class="chip" aria-pressed="false">Letrero</button><button type="button" class="chip" aria-pressed="false">Impresión</button><button type="button" class="chip" aria-pressed="false">Rotulación</button><button type="button" class="chip" aria-pressed="false">Señalización</button><button type="button" class="chip" aria-pressed="false">Placas</button></div></div>
         <div class="qz-g" data-k="when"><span class="qz-l">¿Para cuándo?</span><div class="chips"><button type="button" class="chip" aria-pressed="false">Este mes</button><button type="button" class="chip" aria-pressed="false">En 1 a 3 meses</button><button type="button" class="chip" aria-pressed="false">Solo estoy investigando</button></div></div>
         <div class="qz-g"><label class="qz-l" for="qz-emp">Nombre de su empresa</label><input id="qz-emp" type="text" autocomplete="organization" placeholder="Ej. Ferretería Guerrero" maxlength="60"></div>
       </div>
       <a class="btn btn-sun btn-wa js-wa-foto" href="https://wa.me/18099338888" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>Cotizar con una foto</a>
-      <p class="foto-note">Al aprobar el presupuesto, el diseño y el boceto van incluidos.<br><small>* Tiempo promedio de respuesta. Adjunte la foto en el chat que se abre.</small></p>
+      <p class="foto-note">Una vez aprobado el presupuesto y las condiciones del proyecto, coordinamos el diseño y el boceto para su revisión antes de producción.<br><small>* Tiempo promedio de respuesta. Adjunte la foto en el chat que se abre.</small></p>
     </div>
     <div class="foto-anim" aria-hidden="true">
       <div class="ba-lbl"><span class="l1">Así se ve<br>su local hoy…</span><span class="l2">…y así lo transforma<br><b>ICG Creatividad</b>.</span><span class="l3">Así se ve<br>su vehículo hoy…</span><span class="l4">…y así lo transforma<br><b>ICG Creatividad</b>.</span></div>
@@ -855,6 +911,12 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
       <p class="sub">No improvisamos con la calidad.</p>
       <a class="btn btn-sun btn-wa js-wa" href="https://wa.me/18099338888?text=Hola%20ICG%20Creatividad%2C%20vi%20su%20presentaci%C3%B3n%20y%20quiero%20cotizar." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg>Escríbanos por WhatsApp</a>
       <p class="picked" id="picked" hidden></p>
+      <div class="refer">
+        <p class="refer-q">¿Conoce a alguien que necesite letreros, rotulación de flotillas o señalización?</p>
+        <a class="btn btn-ref js-share" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir esta presentación</a>
+        <!-- INCENTIVO POR REFERIDO: cambie este texto si cambia el beneficio -->
+        <p class="refer-inc">Si una empresa que usted nos recomiende nos contrata, <b>le descontamos en su próximo pedido el 10&nbsp;% de lo que esa empresa pague</b> en su primer trabajo.</p>
+      </div>
     </div>
     <div class="cbox">
       <a class="cl js-wa" href="https://wa.me/18099338888?text=Hola%20ICG%20Creatividad%2C%20vi%20su%20presentaci%C3%B3n%20y%20quiero%20cotizar." target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg></span><span class="tx"><span>WhatsApp</span><b>809 933 8888</b></span><span class="go">Escribir →</span></a>
@@ -865,11 +927,11 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
     </div>
   </div>
   <div class="nextbar nb-solo"><a class="btn btn-back" href="#foto" aria-label="Atrás">← Atrás</a></div>
-  <div class="ola fin"><svg class="o2" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2c"/></svg><svg class="o7" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7c"/></svg><svg class="o7 o7l" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7lc"/></svg><span class="o7 o7-l"></span><a class="lock" href="#hola" aria-label="ICG Impresión y Creatividad"><span class="lk"><span class="lk-in"><img src="icg-logo-sobre-amarillo.png" alt="ICG Impresión &amp; Creatividad"><i class="lk-sh"></i></span><i class="lk-sp"><svg viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0Z"/></svg></i><i class="lk-sp s2"><svg viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0Z"/></svg></i></span></a></div>
+  <div class="ola fin"><svg class="o2" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2c"/></svg><svg class="o7" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7c"/></svg><svg class="o7 o7l" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7lc"/></svg><span class="o7 o7-l"></span><a class="lock" href="#hola" aria-label="ICG Impresión y Creatividad"><span class="lk"><span class="lk-in"><img src="icg-logo-sobre-amarillo.png" alt="ICG Impresión &amp; Creatividad"><i class="lk-sh"></i></span><i class="lk-sp"><svg viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0Z"/></svg></i><i class="lk-sp s2"><svg viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0Z"/></svg></i></span></a><p class="ola-foot">© 2026 LagunaLabs MCMXLIII<span class="sep"> | </span><span class="r2">All Rights Reserved.</span></p></div>
 </section></div>
 </div></main>
 
-<!-- FICHA letreros-1 --><div class="lbs" id="letreros-1" data-cat="letreros" role="dialog" aria-label="Backpanel para eventos"><div class="stage"><img src="letreros-1.jpg" alt="Backpanel para eventos" loading="lazy"></div><aside><a class="x" href="#g">CERRAR ✕</a><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Letreros</div><h3>Backpanel para eventos</h3><div class="meta"><div><span>Trabajo</span><b>Impresión e instalación</b></div><div><span>Material</span><b>Lona impresa full color tensada en estructura metálica</b></div></div><p>Fondo para eventos y prensa, con los logos repetidos como patrón y el mensaje principal al centro. La lona va tensada en estructura metálica para un acabado liso y uniforme.</p><a class="btn btn-sun js-wa" href="https://wa.me/18099338888" target="_blank" rel="noopener">Quiero algo así</a></aside></div>
+<!-- FICHA letreros-1 --><div class="lbs" id="letreros-1" data-cat="letreros" role="dialog" aria-label="Fondo / Backpanel para eventos y prensa"><div class="stage"><img src="letreros-1.jpg" alt="Fondo / Backpanel para eventos y prensa" loading="lazy"></div><aside><a class="x" href="#g">CERRAR ✕</a><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Letreros</div><h3>Fondo / Backpanel para eventos y prensa</h3><div class="meta"><div><span>Trabajo</span><b>Impresión e instalación</b></div><div><span>Material</span><b>Lona impresa full color tensada sobre marco metálico</b></div></div><p>Lona impresa full color tensada sobre marco metálico para un acabado liso y uniforme.</p><a class="btn btn-sun js-wa" href="https://wa.me/18099338888" target="_blank" rel="noopener">Quiero algo así</a></aside></div>
 <!-- FICHA letreros-2 --><div class="lbs" id="letreros-2" data-cat="letreros" role="dialog" aria-label="Letras corpóreas en fachada"><div class="stage"><img src="letreros-2.jpg" alt="Letras corpóreas en fachada" loading="lazy"></div><aside><a class="x" href="#g">CERRAR ✕</a><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Letreros</div><h3>Letras corpóreas en fachada</h3><div class="meta"><div><span>Trabajo</span><b>Fabricación e instalación</b></div><div><span>Técnica</span><b>Letras en acrílico con iluminación LED</b></div></div><p>Logotipo y nombre en letras de acrílico con iluminación LED, en los colores de la marca, visibles de día y de noche desde la calle.</p><a class="btn btn-sun js-wa" href="https://wa.me/18099338888" target="_blank" rel="noopener">Quiero algo así</a></aside></div>
 <!-- FICHA letreros-3 --><div class="lbs" id="letreros-3" data-cat="letreros" role="dialog" aria-label="Logotipo en relieve para recepción"><div class="stage"><img src="letreros-3.jpg" alt="Logotipo en relieve para recepción" loading="lazy"></div><aside><a class="x" href="#g">CERRAR ✕</a><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Letreros</div><h3>Logotipo en relieve para recepción</h3><div class="meta"><div><span>Trabajo</span><b>Fabricación e instalación</b></div><div><span>Técnica</span><b>Paneles de color con letras corpóreas</b></div></div><p>Paneles de color con letras en relieve y el nombre de la firma en letras troqueladas, instalados sobre la pared de la recepción.</p><a class="btn btn-sun js-wa" href="https://wa.me/18099338888" target="_blank" rel="noopener">Quiero algo así</a></aside></div>
 <!-- FICHA impresion-1 --><div class="lbs" id="impresion-1" data-cat="impresion" role="dialog" aria-label="Banderolas roll-up"><div class="stage"><img src="impresion-1.jpg" alt="Banderolas roll-up" loading="lazy"></div><aside><a class="x" href="#g">CERRAR ✕</a><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>Impresión</div><h3>Banderolas roll-up</h3><div class="meta"><div><span>Trabajo</span><b>Diseño e impresión</b></div><div><span>Material</span><b>Lona impresa y base retráctil</b></div></div><p>Banderolas portátiles impresas a todo color, con base retráctil de aluminio. Se arman en segundos para recepciones, ferias y puntos de venta.</p><a class="btn btn-sun js-wa" href="https://wa.me/18099338888" target="_blank" rel="noopener">Quiero algo así</a></aside></div>
@@ -893,17 +955,25 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
  var WA=MOBILE?'https://wa.me/18099338888?text=':'https://web.whatsapp.com/send?phone=18099338888&text=';
  var pains=[],para='';
  try{para=(new URLSearchParams(location.search).get('para')||'').trim().slice(0,60);}catch(e){}
+ var ref='';try{ref=(new URLSearchParams(location.search).get('ref')||'').trim().slice(0,60);}catch(e){}
  if(para){document.getElementById('para-n').textContent=para;document.getElementById('para').hidden=false;}
+ else if(ref){var pb=document.getElementById('para');pb.querySelector('span').innerHTML='Recomendado por <b></b>';pb.querySelector('b').textContent=ref;pb.hidden=false;}
+ var REC=ref?' Me recomendó: '+ref+'.':'';
+ /* Compartir: el enlace lleva quién lo recomienda */
+ (function(){var BASE=location.protocol==='file:'?'https://icgcreatividadtaller-pro.github.io/presentacion/':location.origin+location.pathname;var who=para||ref;var L=BASE+(who?'?ref='+encodeURIComponent(who):'');
+  var tx='Te comparto la presentación de ICG Creatividad. Trabajan letreros, rotulación de flotillas, impresión y señalización para empresas, todo con un solo responsable. Te los recomiendo: '+L;
+  var W=MOBILE?'https://wa.me/?text=':'https://web.whatsapp.com/send?text=';
+  document.querySelectorAll('.js-share').forEach(function(a){a.href=W+encodeURIComponent(tx);});})();
  function msg(extra){
   var m='Hola ICG Creatividad'+(para?', les escribo de '+para:'')+'. Vi su presentación';
   if(extra)m+=' y me interesa algo como "'+extra+'"';
-  m+='.';
+  m+='.'+REC;
   if(pains.length)m+=' Me identifico con: '+pains.join('; ')+'.';
   return WA+encodeURIComponent(m+' Quiero cotizar.');
  }
  function updateLinks(){
   document.querySelectorAll('.js-wa').forEach(function(a){var f=a.closest('.lbs');var t=f?f.querySelector('h3').textContent:'';a.href=msg(t);});
-  var body='Hola ICG Creatividad'+(para?', les escribo de '+para:'')+'.\n\nVi su presentación y quiero cotizar.'+(pains.length?'\n\nMe identifico con:\n- '+pains.join('\n- '):'')+'\n\nNombre:\nEmpresa:\nTeléfono:\n';
+  var body='Hola ICG Creatividad'+(para?', les escribo de '+para:'')+'.\n\nVi su presentación y quiero cotizar.'+(ref?'\n\nMe recomendó: '+ref+'.':'')+(pains.length?'\n\nMe identifico con:\n- '+pains.join('\n- '):'')+'\n\nNombre:\nEmpresa:\nTeléfono:\n';
   document.querySelectorAll('.js-mail').forEach(function(a){a.href='mailto:icgcreatividadtaller@gmail.com?subject='+encodeURIComponent('Solicitud de cotización'+(para?' — '+para:''))+'&body='+encodeURIComponent(body);});
   fotoLink();
   var pk=document.getElementById('picked');
@@ -920,7 +990,7 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
  // Cotización con una foto: opciones que se agregan al mensaje
  var qz={need:'',when:''},emp=document.getElementById('qz-emp');
  if(para&&emp)emp.value=para;
- function fotoLink(){var e=(emp&&emp.value.trim())||'';var m='Hola ICG Creatividad'+(e?', les escribo de '+e:'')+'.';if(qz.need)m+=' Necesito: '+qz.need+'.';if(qz.when)m+=' Para: '+qz.when+'.';m+=' Les envío foto y medidas aproximadas para cotizar.';document.querySelectorAll('.js-wa-foto').forEach(function(a){a.href=WA+encodeURIComponent(m);});}
+ function fotoLink(){var e=(emp&&emp.value.trim())||'';var m='Hola, ICG Creatividad. Me interesa solicitar una cotización.\n'+'Tipo de proyecto: '+(qz.need||'')+'\n'+'Empresa: '+e+'\n'+'Fecha estimada: '+(qz.when||'')+'\n'+'Medidas aproximadas: \n'+(ref?'Me recomendó: '+ref+'\n':'')+'Les comparto una fotografía o referencia del trabajo que necesito.';document.querySelectorAll('.js-wa-foto').forEach(function(a){a.href=WA+encodeURIComponent(m);});}
  document.querySelectorAll('.qz-g[data-k]').forEach(function(g){g.addEventListener('click',function(ev){var c=ev.target.closest('.chip');if(!c)return;var on=c.getAttribute('aria-pressed')!=='true';g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false');});if(on)c.setAttribute('aria-pressed','true');qz[g.dataset.k]=on?c.textContent:'';fotoLink();});});
  if(emp)emp.addEventListener('input',fotoLink);
  updateLinks();
@@ -990,7 +1060,7 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
  // Entrada del contenido: gira y sube al aparecer
  if(!RM&&'IntersectionObserver' in window){
   document.documentElement.classList.add('fx');
-  var sel='.foto-tx>*,.foto-anim,.nextbar,.head>*,.lightbox,.cover .lead,.cover .wrap>div:last-child,.q,.pain-note,.vs-r,.vs1,.sol-tag,.card,.stop,.why>div,.mission,.cat,.big25,.clients span,.marq,.clients-mas,.urg .big,.urg p,.cta .wrap>div>*,.cl,.ola';
+  var sel='.foto-tx>*,.foto-anim,.nextbar,.head>*,.lightbox,.cover .lead,.cover .wrap>div:last-child,.q,.pain-note,.vs-r,.vs1,.sol-tag,.sec,.card,.stop,.why>div,.mission,.cat,.big25,.clients span,.marq,.clients-mas,.urg .big,.urg p,.cta .wrap>div>*,.cl,.ola';
   secs.forEach(function(s){[].slice.call(s.querySelectorAll(sel)).forEach(function(el,k){el.classList.add('rv');el.style.setProperty('--i',Math.min(k,8));});});
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
@@ -1038,6 +1108,16 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
   new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting && !seen){ seen=true; restart(); } else if(!e.isIntersecting){ seen=false; } });
   },{threshold:0.35}).observe(box);
+})();
+</script>
+
+<script>
+/* Sector destacado: ?sector=salud (empresas, educacion, construccion, salud, comercio, flotillas) */
+(function(){
+  var s='';try{s=(new URLSearchParams(location.search).get('sector')||'').toLowerCase().trim();}catch(e){}
+  var alias={educativo:'educacion',colegio:'educacion',escuela:'educacion',universidad:'educacion',inmobiliaria:'construccion',constructora:'construccion',clinica:'salud',hospital:'salud',comercial:'comercio',tienda:'comercio',flotilla:'flotillas',distribuidora:'flotillas',empresa:'empresas',corporativo:'empresas'};
+  s=alias[s]||s; if(!s) return;
+  var c=document.querySelector('.sec[data-sector="'+s+'"]'); if(c) c.classList.add('act');
 })();
 </script>
 </body>
