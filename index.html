@@ -17,7 +17,7 @@
 <link rel="icon" href="icg-isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Inter:wght@700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Inter:wght@500;700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
 <style>
 /* Layout: relato en pantallas completas (dolor → solución → servicios → proceso → confianza → trabajos → clientes → urgencia → contacto).
    Identidad ICG versión Tech para pantallas: índigo noche + cuadrícula, amarillo ICG, logo morado, curva amarilla con esquina morada facetada,
@@ -152,7 +152,7 @@ html[data-ola="7"] .ola-tx{height:calc(var(--u) * 100)}
 .top .wrap{display:flex;align-items:center;gap:12px}
 .brand{pointer-events:auto;display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{height:40px;width:auto}
-.top .btn{pointer-events:auto}
+.top .btn,.top .to-top.on,.top .snd,.top .brand{pointer-events:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:6px;padding:15px 24px;font-family:var(--f-head);font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .15s,box-shadow .2s}
 .btn-sun{background:var(--sun);color:var(--ink)}
 .btn-sun:hover{transform:translateY(-1px);box-shadow:0 10px 34px -8px rgba(253,189,18,.6)}
@@ -583,6 +583,18 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
 .to-top svg{width:15px;height:15px}
 .top .to-top + .btn{margin-left:10px}
 @media (max-width:520px){.to-top span{display:none}.to-top{padding:10px 12px}}
+
+.brandline,.cli-msg{font-family:"Helvetica Neue","HelveticaNeue","Inter",sans-serif!important;font-weight:500;letter-spacing:0;font-stretch:normal}
+.brandline b,.cli-msg b{font-family:inherit!important;font-weight:700;color:var(--sun)}
+.icgb{font-stretch:normal}
+.cli-msg{margin:6px 0 4px;font-size:var(--t2);line-height:1.35;color:var(--fg);max-width:520px}
+
+.snd{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:10px;padding:0;border-radius:8px;border:1.5px solid rgba(203,206,228,.45);background:transparent;color:#fff;cursor:pointer;flex:none}
+.snd:hover{border-color:#fff}
+.snd svg{width:20px;height:20px}
+.snd .m{display:none}.snd.off .m{display:block}.snd.off .w{display:none}
+.top .snd + .btn{margin-left:10px}
+@media (max-width:520px){.snd{width:38px;height:38px}}
 </style>
 </head>
 <body>
@@ -633,7 +645,7 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
   </defs>
 </svg>
 
-<header class="top"><div class="wrap"><a class="brand" href="#hola" aria-label="ICG Impresión y Creatividad"><img src="icg-logo-sobre-oscuro.png" alt="ICG Impresión &amp; Creatividad"></a><a class="to-top" href="#hola" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Volver al inicio</span></a><a class="btn btn-sun btn-sm js-wa" href="https://wa.me/18099338888?text=Hola%20ICG%20Creatividad%2C%20vi%20su%20presentaci%C3%B3n%20y%20quiero%20cotizar." target="_blank" rel="noopener">Cotizar</a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#hola" aria-label="ICG Impresión y Creatividad"><img src="icg-logo-sobre-oscuro.png" alt="ICG Impresión &amp; Creatividad"></a><a class="to-top" href="#hola" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Volver al inicio</span></a><button class="snd" type="button" aria-label="Música: activar o silenciar" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9.2h4.2L12.4 4v16l-6.2-5.2H2z" fill="currentColor"/><g class="w" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M15.6 9a4.4 4.4 0 0 1 0 6"/><path d="M18.4 5.8a8.8 8.8 0 0 1 0 12.4"/></g><g class="m" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M16 9l6 6M22 9l-6 6"/></g></svg></button><a class="btn btn-sun btn-sm js-wa" href="https://wa.me/18099338888?text=Hola%20ICG%20Creatividad%2C%20vi%20su%20presentaci%C3%B3n%20y%20quiero%20cotizar." target="_blank" rel="noopener">Cotizar</a></div></header>
 
 
 <nav class="dots" aria-label="Secciones">
@@ -652,7 +664,8 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
       <div class="for" id="para" hidden><i></i><span>Preparado para <b id="para-n"></b></span></div>
       <h1 class="intro-h" aria-label="Ideas que se ven.">Ideas<br>que se<br><b>v<span class="ef"><i></i><i></i><i></i></span>n.</b></h1>
       <p class="intro-sub">Soluciones gráficas a la medida de su empresa.</p>
-      <a class="btn btn-sun" href="#inicio">Comenzar →</a>
+      <p class="cli-msg" id="climsg" hidden>Gracias por confiar en <b>ICG Creatividad</b>. Ya nos conoce, ahora descubra todo lo que podemos hacer por su empresa.</p>
+      <a class="btn btn-sun" id="btn-start" href="#inicio">Comenzar →</a>
     </div>
   </div>
   <div class="ola"><svg class="o2" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2"/></svg><svg class="o7" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7"/></svg><svg class="o7 o7l" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7l"/></svg><span class="o7 o7-l"></span><div class="ola-tx"><span>Letreros</span><i></i><span>Impresión</span><i></i><span>Rotulación</span><i></i><span>Señalización</span></div></div>
@@ -702,14 +715,14 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
   <div class="wrap" style="display:grid;gap:36px">
     <div class="head"><div class="eyebrow"><span class="fr"><i></i><i></i><i></i></span>La solución</div><h2 class="h2">Un solo lugar.<br><em>Un solo proveedor responsable.</em></h2></div>
     <div class="vs1">
-      <div class="vs1-h"><img src="icg-isotipo.png" alt=""><span>Con <span class="icgb">ICG&nbsp;Creatividad</span></span></div>
+      <div class="vs1-h"><img src="icg-isotipo.png" alt=""><span class="icgb">Con ICG&nbsp;Creatividad</span></div>
       <ul>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="yes"><b>1</b> contacto que ya <b>conoce su marca</b></span></li>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="yes">La <b>misma imagen</b> en cada pieza</span></li>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="yes"><b>Un solo responsable</b> de calidad y tiempo</span></li>
       </ul>
     </div>
-    <p class="sol-tag"><b class="icgb">ICG Creatividad</b> es su aliado desde la idea a la instalación.</p>
+    <p class="sol-tag brandline"><b>ICG Creatividad</b> es su aliado desde la idea a la instalación.</p>
   </div>
   <div class="nextbar"><a class="btn btn-back" href="#dolor" aria-label="Atrás">← Atrás</a><a class="btn btn-sun btn-next" href="#servicios">Siguiente<span>Servicios</span>→</a></div>
   <div class="ola"><svg class="o2" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2"/></svg><svg class="o7" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7"/></svg><svg class="o7 o7l" viewBox="0 -80 260 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7l"/></svg><span class="o7 o7-l"></span><div class="ola-tx frase"><span>Un contacto. Una calidad. <b>Una fecha.</b></span></div></div>
@@ -943,7 +956,7 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
     </div>
   </div>
   <div class="nextbar nb-solo"><a class="btn btn-back" href="#foto" aria-label="Atrás">← Atrás</a></div>
-  <div class="ola fin"><svg class="o2" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2c"/></svg><svg class="o7" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7c"/></svg><svg class="o7 o7l" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7lc"/></svg><span class="o7 o7-l"></span><a class="lock" href="#hola" aria-label="ICG Impresión y Creatividad"><span class="lk"><span class="lk-in"><img src="icg-logo-sobre-amarillo.png" alt="ICG Impresión &amp; Creatividad"><i class="lk-sh"></i></span><i class="lk-sp"><svg viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0Z"/></svg></i><i class="lk-sp s2"><svg viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0Z"/></svg></i></span></a><p class="ola-foot">© 2026 LagunaLabs MCMXLIII<span class="sep"> | </span><span class="r2">All Rights Reserved.</span></p></div>
+  <div class="ola fin"><svg class="o2" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v2c"/></svg><svg class="o7" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7c"/></svg><svg class="o7 o7l" viewBox="0 -80 260 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><use href="#v7lc"/></svg><span class="o7 o7-l"></span><a class="lock" href="#hola" aria-label="ICG Impresión y Creatividad"><span class="lk"><span class="lk-in"><img src="icg-logo-sobre-amarillo.png" alt="ICG Impresión &amp; Creatividad"><i class="lk-sh"></i></span><i class="lk-sp"><svg viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0Z"/></svg></i><i class="lk-sp s2"><svg viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0Z"/></svg></i></span></a><p class="ola-foot">© 2026 ICG Impresión &amp; Creatividad<span class="sep"> · </span><span class="r2">Desarrollado por LagunaLabs | MCMXLIII</span></p></div>
 </section></div>
 </div></main>
 
@@ -1031,12 +1044,12 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
  // Deslizar con el dedo entre fichas
  var x0=null;
  document.addEventListener('touchstart',function(e){if(e.target.closest('.lbs .stage'))x0=e.touches[0].clientX;},{passive:true});
- document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;var f=document.querySelector('.lbs:target');if(!f)return;var a=f.querySelector(dx<0?'.next':'.prev');if(a)location.hash=a.getAttribute('href');},{passive:true});
+ document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;var f=document.querySelector('.lbs:target');if(!f)return;var a=f.querySelector(dx<0?'.next':'.prev');if(a)location.replace(a.getAttribute('href'));},{passive:true});
  // ===== Navegación vertical con transiciones =====
  var secs=[].slice.call(document.querySelectorAll('.screen')),RM=false;
  document.addEventListener('keydown',function(e){
   var f=document.querySelector('.lbs:target');
-  if(f){if(e.key==='Escape')location.hash='g';else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var a=f.querySelector(e.key==='ArrowRight'?'.next':'.prev');if(a)location.hash=a.getAttribute('href');}return;}
+  if(f){if(e.key==='Escape')closeL();else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var a=f.querySelector(e.key==='ArrowRight'?'.next':'.prev');if(a)location.replace(a.getAttribute('href'));}return;}
   if(e.target.closest&&e.target.closest('input,textarea'))return;
   var d=(e.key==='PageDown'||e.key===' '&&!e.shiftKey)?1:(e.key==='PageUp')?-1:0;if(!d)return;
   e.preventDefault();var i=current();goTo(i+d);
@@ -1072,7 +1085,13 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
  // Al cerrar una ficha se vuelve a la galería sin saltar
  var lastY=0;
  window.addEventListener('scroll',function(){if(!document.querySelector('.lbs:target'))lastY=window.scrollY;window.requestAnimationFrame(tick);},{passive:true});
- window.addEventListener('hashchange',function(){if(location.hash==='#g'){window.scrollTo({top:lastY,behavior:'auto'});}});
+ window.addEventListener('hashchange',function(){var open=document.querySelector('.lbs:target');if(location.hash==='#g'||(closing&&!open)){closing=false;window.scrollTo({top:lastY,behavior:'auto'});}if(!open)opened=false;});
+ // Fichas: abrir agrega un solo paso al historial; pasar entre fichas o cerrar no agrega más ("Atrás" del teléfono cierra la ficha)
+ var opened=false,closing=false;
+ function closeL(){if(opened){opened=false;closing=true;history.back();}else{location.replace('#g');}}
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href'),el=h.length>1?document.getElementById(h.slice(1)):null,inL=document.querySelector('.lbs:target');
+  if(el&&el.classList.contains('lbs')){if(inL){e.preventDefault();location.replace(h);}else{opened=true;}return;}
+  if(inL&&h==='#g'){e.preventDefault();closeL();}},true);
  // Entrada del contenido: gira y sube al aparecer
  if(!RM&&'IntersectionObserver' in window){
   document.documentElement.classList.add('fx');
@@ -1140,6 +1159,30 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
 <script>
 /* Botón "Volver al inicio": aparece después de la primera pantalla */
 (function(){var b=document.querySelector('.to-top');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight*0.8);}window.addEventListener('scroll',f,{passive:true});f();})();
+</script>
+
+<script>
+/* Modo cliente: ?modo=cliente */
+(function(){var m='';try{m=(new URLSearchParams(location.search).get('modo')||'').toLowerCase();}catch(e){}
+ if(m!=='cliente')return;var c=document.getElementById('climsg'),s=document.querySelector('#hola .intro-sub'),b=document.getElementById('btn-start');
+ if(c)c.hidden=false;if(s)s.hidden=true;if(b){b.href='#servicios';b.textContent='Ver todo lo que hacemos →';}})();
+</script>
+
+<script>
+/* Música de fondo: empieza con "Comenzar", volumen bajo con entrada gradual; silencio recordado */
+(function(){var b=document.querySelector('.snd');if(!b)return;
+ var VOL=0.18,a=new Audio('musica.mp3');a.loop=true;a.preload='none';a.volume=0;
+ var muted=false;try{muted=localStorage.getItem('icg-musica')==='off';}catch(e){}
+ var started=false,fadeT=null;
+ function ui(){b.classList.toggle('off',muted||!started);b.setAttribute('aria-pressed',(!muted&&started)?'true':'false');}
+ function fade(to,ms,done){clearInterval(fadeT);var from=a.volume,t0=Date.now();fadeT=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(fadeT);if(done)done();}},40);}
+ function play(){started=true;ui();var p=a.play();if(p&&p.catch)p.catch(function(){started=false;ui();});fade(VOL,2500);}
+ function save(){try{localStorage.setItem('icg-musica',muted?'off':'on');}catch(e){}}
+ var go=document.getElementById('btn-start');if(go)go.addEventListener('click',function(){if(!muted&&!started)play();});
+ b.addEventListener('click',function(){if(!started||muted){muted=false;save();play();}else{muted=true;save();fade(0,600,function(){a.pause();});ui();}});
+ document.addEventListener('visibilitychange',function(){if(!started||muted)return;if(document.hidden){a.pause();}else{a.volume=0;a.play().catch(function(){});fade(VOL,1200);}});
+ a.addEventListener('error',function(){b.style.display='none';});
+ ui();})();
 </script>
 </body>
 </html>
