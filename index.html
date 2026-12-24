@@ -1212,7 +1212,9 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
  var ex=[];if(para&&ref)ex.push('Recomendado por: '+ref);if(sec)ex.push('Sector: '+sec);if(modo==='cliente')ex.push('Enlace de cliente');
  if(ex.length)msg+='\n'+ex.join(' · ');
  var u='https://ntfy.sh/icg-aviso-k7m2q9/publish?message='+encodeURIComponent(msg)+'&title='+encodeURIComponent('Presentación abierta')+'&tags=eyes&priority=4';
- try{fetch(u,{mode:'no-cors',cache:'no-store'}).catch(function(){new Image().src=u;});}catch(e){new Image().src=u;}
+ var f=document.createElement('iframe');f.setAttribute('referrerpolicy','no-referrer');f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+ f.style.cssText='position:absolute;width:1px;height:1px;border:0;left:-9999px;top:0;opacity:0';f.src=u;
+ (document.body||document.documentElement).appendChild(f);setTimeout(function(){try{f.remove();}catch(e){}},15000);
 }catch(e){}})();
 </script>
 </body>
