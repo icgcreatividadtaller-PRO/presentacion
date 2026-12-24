@@ -1211,8 +1211,8 @@ a.cl:hover{background:rgba(253,189,18,.12);border-color:var(--sun);transform:tra
  var msg=quien+' abrió la presentación desde '+dev+'.';
  var ex=[];if(para&&ref)ex.push('Recomendado por: '+ref);if(sec)ex.push('Sector: '+sec);if(modo==='cliente')ex.push('Enlace de cliente');
  if(ex.length)msg+='\n'+ex.join(' · ');
- var u='https://ntfy.sh/icg-aviso-k7m2q9?title='+encodeURIComponent('Presentación abierta')+'&tags=eyes&priority=4';
- fetch(u,{method:'POST',body:msg,keepalive:true,mode:'cors'}).catch(function(){});
+ var u='https://ntfy.sh/icg-aviso-k7m2q9/publish?message='+encodeURIComponent(msg)+'&title='+encodeURIComponent('Presentación abierta')+'&tags=eyes&priority=4';
+ try{fetch(u,{mode:'no-cors',cache:'no-store'}).catch(function(){new Image().src=u;});}catch(e){new Image().src=u;}
 }catch(e){}})();
 </script>
 </body>
